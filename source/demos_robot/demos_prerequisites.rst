@@ -45,10 +45,10 @@ Installing dependencies
 
         rosdep install --from-paths src --ignore-src -r -y
 
-.. _camera_calibration:
+.. _camera_calibration_pc:
 
-Camera calibration
-~~~~~~~~~~~~~~~~~~
+Camera calibration for PC
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You should now be able to run the ``usb_cam`` node:
 
@@ -88,3 +88,34 @@ The first step after installation is to calibrate your camera. For this you need
 #. Move the calibration target until you can press the *calibrate*, *save* and *commit* buttons. Note that saving can freeze your computer for a few minutes.
 
 #. Verify that the calibration file ``~/.ros/camera_info/default_cam.yaml`` has been created.
+
+.. _camera_calibration_robotont:
+
+Camera calibration for Robotont
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``ros2_aruco`` package only accepts three-channel images. By default,
+the Robotont camera publishes images in the ``YUYV`` format, which does not
+contain three color channels. Change the format to ``RGB`` before running
+ArUco detection.
+
+.. code-block:: bash
+
+    ros2 topic echo <camera_topic> --no-arr --once 
+
+
+#. Change the target format to ``rgb`` in the ``robotont_bringup`` package,
+   located at ``<path>``:
+
+    .. code-block:: python
+
+        code...
+    
+#. Restart the support service so the change takes effect:
+
+    .. code-block:: bash
+
+        systemctl restart robotont.service
+
+#. Confirm the change by repeating the check done previously. The ``encoding``
+   field should now read ``rgb8``.

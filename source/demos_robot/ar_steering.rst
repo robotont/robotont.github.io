@@ -9,11 +9,11 @@ Prerequisites
 
 You can find the installation instructions in the :ref:`Prerequisites <demos_prerequisites>` chapter.
 
-For more details, see:
+Make sure you have completed the steps below:
 
 * :ref:`Downloading jazzy demos repository <downloading_jazzy_demos>`
 * :ref:`Installing dependencies <installing_dependencies>`
-* :ref:`Camera calibration <camera_calibration>`
+* :ref:`Camera calibration for PC <camera_calibration_pc>`
 
 Setup
 ~~~~~~~~~~~~~
@@ -37,7 +37,8 @@ Setup
 
     .. code-block:: bash
 
-        colcon build --packages-select robotont_simple_simulator robotont_description demo_ar_steering
+        colcon build \
+        --packages-select robotont_simple_simulator robotont_description demo_ar_steering
 
 #. Don't forget to source newly built packages:
 
@@ -66,10 +67,12 @@ Run the local simulation:
 
 .. code-block:: bash
 
-    ros2 launch demo_ar_steering sim.launch.py marker_id:=<id> cmd_vel_topic:=<topic>
+    ros2 launch demo_ar_steering sim.launch.py \
+    marker_id:=<id> cmd_vel_topic:=<topic>
 
 To send commands to a physical robot, both devices must be on the same network:
 
 .. code-block:: bash
 
-    ros2 launch demo_ar_steering irl.launch.py marker_id:=<id> cmd_vel_topic:=<topic>
+    ros2 launch demo_ar_steering irl.launch.py \
+    marker_id:=<id> cmd_vel_topic:=<topic>

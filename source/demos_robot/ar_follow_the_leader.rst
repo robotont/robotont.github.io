@@ -3,17 +3,18 @@ AR Follow the Leader
 #####################
 
 This demo makes Robotont follow and keep a certain distance from ArUco markers.
-The marker recognition and control logic is done on the robot, while the camera feed is streamed to your PC.
+The marker recognition and control logic is done on the robot, while the camera feed is streamed to your PC for visualization.
 
 Prerequisites
 ~~~~~~~~~~~~~
 
 You can find the installation instructions in the :ref:`Prerequisites <demos_prerequisites>` chapter.
 
-For more details, see:
+Make sure you have completed the steps below for both the robot and PC:
 
 * :ref:`Downloading jazzy demos repository <downloading_jazzy_demos>`
 * :ref:`Installing dependencies <installing_dependencies>`
+* :ref:`Camera calibration for Robotont <camera_calibration_robotont>`
 
 Setup
 ~~~~~~~~~~~~~
@@ -37,7 +38,8 @@ Setup
 
     .. code-block:: bash
 
-        colcon build --packages-select robotont_simple_simulator robotont_description demo_ar_steering
+        colcon build \
+        --packages-select robotont_simple_simulator robotont_description demo_ar_steering
 
 #. Don't forget to source newly built packages:
 
@@ -67,14 +69,13 @@ Start the demo on the **robot**:
 
 .. code-block:: bash
 
-    # launch the demo on Robotont
-    ros2 launch demo_ar_follow_the_leader robot.launch.py robot_id:=<id> marker_id:=<id> marker_size:=<length>
+    ros2 launch demo_ar_follow_the_leader robot.launch.py \
+    robot_id:=<id> marker_id:=<id> marker_size:=<length>
 
 Start the visualization on **PC**:
 
 .. code-block:: bash
 
-    # launch the visualization on PC
     ros2 launch demo_ar_follow_the_leader pc.launch.py
 
 The visualization requires the robot and the computer to be on the same network. The camera feed topic is preconfigured in ``rviz``, but update ``rtXX`` in the topic name to match your robot's identifier.
